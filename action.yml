@@ -1,0 +1,24 @@
+name: "Obter secrets do Bitwarden"
+description: "Busca secrets no Bitwarden Secrets Manager e os exporta como variáveis de ambiente mascaradas"
+
+inputs:
+  access_token:
+    description: "Token de acesso da machine account do Bitwarden"
+    required: true
+  secrets:
+    description: "Um secret por linha, no formato: UUID > NOME_DA_VARIAVEL"
+    required: true
+  cloud_region:
+    description: "Região do Bitwarden: us ou eu"
+    required: false
+    default: "us"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Buscar secrets no Bitwarden
+      uses: bitwarden/sm-action@1238aae8fc64b212641190a9227c8a734ab1a793 # v3.0.1
+      with:
+        access_token: ${{ inputs.access_token }}
+        secrets: ${{ inputs.secrets }}
+        cloud_region: ${{ inputs.cloud_region }}

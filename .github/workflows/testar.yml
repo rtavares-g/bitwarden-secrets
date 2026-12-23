@@ -1,0 +1,24 @@
+name: Testar integração com o Bitwarden
+
+on:
+  workflow_dispatch:
+    inputs:
+      secret_id:
+        description: "UUID de um secret de teste no Bitwarden"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          access_token: ${{ secrets.BW_ACCESS_TOKEN }}
+          secrets: |
+            ${{ inputs.secret_id }} > SECRET_TESTE
+      - name: Confirmar que o secret chegou
+        run: test -n "$SECRET_TESTE" && echo "Secret recebido"
